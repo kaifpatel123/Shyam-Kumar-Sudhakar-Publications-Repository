@@ -1,0 +1,142 @@
+{
+  "profile": {
+    "role": "Associate Professor and Neuroscientist",
+    "institution": "Krea University",
+    "location": "India",
+    "introduction": "I was previously a post-doctoral scholar at the University of Michigan, Ann Arbor (advised by Prof. Omar Ahmed). I hold a PhD from the University of Antwerp (advised by Prof. Erik De Schutter).",
+    "researchStatement": "I aim to understand the cellular, molecular, and network-level mechanisms underlying pathological brain states through biophysically detailed computational modeling. I am interested in studying traumatic brain injuries (TBI) with the aim of identifying novel drugs for neuroprotection and computational biomarkers of injury severity and disease progression."
+  },
+  "researchExperience": [
+    {
+      "period": "July 2025 – Present",
+      "role": "Associate Professor",
+      "institution": "Krea University, India",
+      "description": "Computational modeling of pathological brain states, EEG-based biomarkers for mental health, Application of graph theory for understanding comorbidities after Traumatic Brain Injuries (TBIs)."
+    },
+    {
+      "period": "July 2021 – June 2025",
+      "role": "Assistant Professor",
+      "institution": "Krea University, India",
+      "description": ""
+    },
+    {
+      "period": "2020 – 2021",
+      "role": "Postdoctoral Researcher",
+      "institution": "Blue Brain Project, EPFL, Switzerland",
+      "description": "Digital reconstruction of the mouse hippocampus."
+    },
+    {
+      "period": "2016 – 2020",
+      "role": "Postdoctoral Fellow",
+      "institution": "University of Michigan, Ann Arbor",
+      "description": "Biophysical modeling of TBIs, seizure dynamics, and multi-scale modeling."
+    },
+    {
+      "period": "2011 – 2015",
+      "role": "PhD Student",
+      "institution": "Okinawa Institute of Science and Technology (OIST), Japan",
+      "description": "Large-scale simulations of cerebellar cortical processing."
+    }
+  ],
+  "researchLinks": [
+    {
+      "label": "Google Scholar",
+      "url": "https://scholar.google.com/citations?user=Zm7WsIsAAAAJ&hl=en"
+    },
+    {
+      "label": "Model DB (Yale)",
+      "url": "https://modeldb.science/implementers/Sudhakar,%20Shyam%20Kumar%20%5Bshyamk%20at%20umich.edu%5D"
+    },
+    {
+      "label": "ResearchGate",
+      "url": "https://www.researchgate.net/profile/Shyam-Sudhakar-4"
+    }
+  ],
+  "publications": [
+    {
+      "citation": "Sudhakar, S.K., Doshi, D., Nair, G., Rao, T. (2025). Investigating Health Literacy and Sociodemographic Factors among College Students. Nature Scientific Reports, 15:20455.",
+      "url": ""
+    },
+    {
+      "citation": "Mehta, K., Sudhakar, S.K. (2025). Exploring Comorbidity Networks in Mild Traumatic Brain Injury Subjects through Graph Theory: A Traumatic Brain Injury Model Systems Study. BMC Neurology, 25:94.",
+      "url": "https://bmcneurol.biomedcentral.com/articles/10.1186/s12883-025-04102-x"
+    },
+    {
+      "citation": "Sudhakar, S.K., Mehta, M. (2024). Charting Paths to Recovery: Navigating Traumatic Brain Injury Comorbidities through Graph Theory - Exploring Benefits and Challenges. Brain Organoid and Systems Neuroscience, 2:10–16. [Invited article by the Editor in Chief]",
+      "url": ""
+    },
+    {
+      "citation": "Sudhakar, S.K., Sridhar, S., Char, S., Pandya, K., Mehta, K. (2023). Prevalence of comorbidities post mild traumatic brain injuries: a traumatic brain injury model systems study. Frontiers in Human Neuroscience, 17:1158483.",
+      "url": ""
+    },
+    {
+      "citation": "Sudhakar, S.K. (2023). Are GABAergic drugs beneficial in providing neuroprotection after traumatic brain injuries? A comprehensive literature review of preclinical studies. Frontiers in Neurology, 14:1109406.",
+      "url": ""
+    },
+    {
+      "citation": "Brennan, E.W.*, Jedrasiak-Cape, I.*, Kailasa, S., Rice, S.P., Sudhakar, S.K., Ahmed, O.J. (2021). Thalamus and claustrum control parallel layer 1 circuits in retrosplenial cortex. eLife, 10:e62207.",
+      "url": ""
+    },
+    {
+      "citation": "Brennan, E.W.*, Sudhakar, S.K*., Jedrasiak-Cape, I., John, T.T., Ahmed, O.J. (2020). Hyperexcitable neurons enable precise and persistent encoding in the superficial retrosplenial cortex. Cell Reports, 30:1598–1612. *Co-first authors",
+      "url": ""
+    },
+    {
+      "citation": "Sudhakar, S.K., Ahmed, O.J. (2019). More is more: potential benefits of characterizing high-frequency activity over long durations. Epilepsy Currents, 19(6):397–399.",
+      "url": ""
+    },
+    {
+      "citation": "Sudhakar, S.K., Choi, T.J., Ahmed, O.J. (2019). Biophysical Modeling Suggests Optimal Drug Combinations for Improving the Efficacy of GABA Agonists after Traumatic Brain Injuries. Journal of Neurotrauma, 36, 1–14.",
+      "url": ""
+    },
+    {
+      "citation": "Ahmed, O.J., Sudhakar, S.K. (2019). High-frequency activity during stereotyped low-frequency events might help to identify the seizure onset zone. Epilepsy Currents, 19(3):184–186.",
+      "url": ""
+    },
+    {
+      "citation": "Hill, M., Rios, E., Sudhakar, S.K., Roossien, D.H., Caldwell, C., Cai, D., Ahmed, O.J., Lempka, S.F., Chestek, C.A. (2018). Quantitative simulation of extracellular single unit recording from the surface of cortex. Journal of Neural Engineering, 15, 56007.",
+      "url": ""
+    },
+    {
+      "citation": "Sudhakar, S.K., Hong, S., Raikov, I., Publio, R., Lang, C., Close, T., Guo, D., Negrello, M., De Schutter, E. (2017). Spatiotemporal network coding of physiological mossy fiber inputs by the cerebellar granular layer. PLoS Computational Biology, 13, e1005754.",
+      "url": ""
+    },
+    {
+      "citation": "Sudhakar, S.K., Torben-Nielsen, B., De Schutter, E. (2015). Cerebellar nuclear neurons use time and rate coding to transmit Purkinje neuron pauses. PLoS Computational Biology, 11, e1004641.",
+      "url": ""
+    },
+    {
+      "citation": "Diaz, M.R., Wadleigh, A., Sudhakar, S.K., De Schutter, E., Valenzuela, C.F. (2013). Na+/K+-ATPase Inhibition Partially Mimics the Ethanol-Induced Increase of the Golgi Cell-Dependent Component of the Tonic GABAergic Current in Rat Cerebellar Granule Cells. PLoS One, 8, e55673.",
+      "url": ""
+    }
+  ],
+  "recentPublication": {
+    "url": "https://bmcneurol.biomedcentral.com/articles/10.1186/s12883-025-04102-x",
+    "image": "images/Recent_Publications.png",
+    "alt": "Recent publication"
+  },
+  "news": [
+    {
+      "title": "Awarded IFMR Fund (2023)",
+      "description": "Received IFMR Fund for Research in Humanities & Social Sciences as co-PI for the project ‘Girl Power: Tackling Gender, Inequality and Mental Health to Unlock Opportunities for Young Women’ (16.38 lakh INR)."
+    },
+    {
+      "title": "IndiaBioscience Travel Award (2024)",
+      "description": "Received IndiaBioscience Young Investigator Travel Award (12,000 INR + full conference expenses)."
+    },
+    {
+      "title": "Invited Talks (2024)",
+      "description": "“Application of computational modeling and large-scale data analysis...” at IIIT Hyderabad (March 20, 2024)\n“Data-Driven Discoveries...” to undergraduate medical students in Vijayawada (October 20, 2024)"
+    }
+  ],
+  "courses": [
+    "Form and Function - T7/2021-22",
+    "Brain & Behavior - T4/2021-22",
+    "Intro to Computational Thinking - T3/2022",
+    "Life at Different Scales - T4/2022",
+    "Intro to Human Brain and Mind - T6/2023",
+    "Python for Data Science - T3/2023 & T3/2024",
+    "Intro to Data Science - T4/2023",
+    "Responsible AI - T7/2025"
+  ]
+}

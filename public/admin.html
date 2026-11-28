@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Profile Dashboard - Shyam Kumar Sudhakar</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="admin.css" />
+    <script type="module" src="admin.js"></script>
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <p class="admin-eyebrow">Computational Brain Pathologies Lab</p>
+          <h1>Profile dashboard</h1>
+          <p>Update the information shown on the public website.</p>
+        </div>
+        <a class="back-link" href="index.html">View website</a>
+      </header>
+
+      <p
+        id="status-message"
+        class="status-message"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <section id="login-panel" class="admin-panel">
+        <h2>Sign in</h2>
+        <p>This editor is restricted to the verified administrator accounts.</p>
+        <form id="sign-in-form">
+          <label for="sign-in-email">Email address</label>
+          <input
+            id="sign-in-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            value="shyamkumar.sudhakar@krea.edu.in"
+            required
+          />
+          <button type="submit">Email me a sign-in link</button>
+        </form>
+        <form id="complete-sign-in-form" hidden>
+          <label for="complete-sign-in-email"
+            >Enter the email address that received the link</label
+          >
+          <input
+            id="complete-sign-in-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            value="shyamkumar.sudhakar@krea.edu.in"
+            required
+          />
+          <button type="submit">Complete sign in</button>
+        </form>
+      </section>
+
+      <section id="dashboard" class="admin-panel" hidden>
+        <div class="dashboard-heading">
+          <div>
+            <h2>Edit website content</h2>
+            <p id="signed-in-account"></p>
+          </div>
+          <button id="sign-out-button" class="secondary-button" type="button">
+            Sign out
+          </button>
+        </div>
+
+        <nav class="editor-tabs" aria-label="Content sections">
+          <button type="button" data-tab="profile" aria-selected="true">
+            Profile
+          </button>
+          <button type="button" data-tab="research" aria-selected="false">
+            Research
+          </button>
+          <button type="button" data-tab="publications" aria-selected="false">
+            Publications
+          </button>
+          <button type="button" data-tab="news" aria-selected="false">
+            News
+          </button>
+          <button type="button" data-tab="teaching" aria-selected="false">
+            Teaching
+          </button>
+        </nav>
+
+        <form id="content-form">
+          <section class="editor-panel" data-editor-panel="profile">
+            <h3>Profile</h3>
+            <p>These paragraphs appear on the home page.</p>
+            <label for="profile-introduction">Introduction</label>
+            <textarea id="profile-introduction" rows="4" required></textarea>
+            <label for="profile-research-statement">Research statement</label>
+            <textarea
+              id="profile-research-statement"
+              rows="5"
+              required
+            ></textarea>
+            <label for="featured-publication-url"
+              >Featured publication link</label
+            >
+            <input id="featured-publication-url" type="url" />
+          </section>
+
+          <section class="editor-panel" data-editor-panel="research" hidden>
+            <h3>Research experience</h3>
+            <p>Add, edit, or remove entries displayed on the Research page.</p>
+            <div id="research-experience-list" class="entry-list"></div>
+            <button
+              type="button"
+              class="secondary-button"
+              data-add-entry="research-experience-list"
+            >
+              Add experience
+            </button>
+            <h3 class="subsection-heading">Research profile links</h3>
+            <div id="research-links-list" class="entry-list"></div>
+            <button
+              type="button"
+              class="secondary-button"
+              data-add-entry="research-links-list"
+            >
+              Add link
+            </button>
+          </section>
+
+          <section class="editor-panel" data-editor-panel="publications" hidden>
+            <h3>Publications</h3>
+            <p>
+              Enter each citation as it should appear on the website. Links are
+              optional.
+            </p>
+            <div id="publications-list" class="entry-list"></div>
+            <button
+              type="button"
+              class="secondary-button"
+              data-add-entry="publications-list"
+            >
+              Add publication
+            </button>
+          </section>
+
+          <section class="editor-panel" data-editor-panel="news" hidden>
+            <h3>News, awards, and talks</h3>
+            <div id="news-list" class="entry-list"></div>
+            <button
+              type="button"
+              class="secondary-button"
+              data-add-entry="news-list"
+            >
+              Add news item
+            </button>
+          </section>
+
+          <section class="editor-panel" data-editor-panel="teaching" hidden>
+            <h3>Teaching</h3>
+            <p>Add courses or other teaching information.</p>
+            <div id="courses-list" class="entry-list"></div>
+            <button
+              type="button"
+              class="secondary-button"
+              data-add-entry="courses-list"
+            >
+              Add course
+            </button>
+          </section>
+
+          <div class="save-row">
+            <button type="submit">Save and publish changes</button>
+            <span>Changes appear on the public website after saving.</span>
+          </div>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

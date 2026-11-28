@@ -1,0 +1,15 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /siteContent/public {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.token.email in [
+          "shyamkumar.sudhakar@krea.edu.in",
+          "kaif_patel.sias24@krea.ac.in"
+        ]
+        && request.auth.token.email_verified == true;
+    }
+  }
+}
