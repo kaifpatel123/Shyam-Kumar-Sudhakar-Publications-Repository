@@ -1,7 +1,8 @@
 # Shyam-Kumar-Sudhakar-Publications-Repository
 
 Static website for Dr. Shyam Kumar Sudhakar, including an editor dashboard at
-`/admin.html`. Public pages read published content from Firestore; only the
+`/admin.html`. The production site is `https://shyam-sudhakar.vercel.app`.
+Public pages read published content from Firestore; only the
 verified administrator emails configured in `firestore.rules` can edit it.
 
 ## Enable the profile dashboard
@@ -14,6 +15,7 @@ The dashboard stays unavailable until these one-time Firebase steps are complete
    configuration is public; never put service-account keys in the website.
 2. Create a Cloud Firestore database for the project.
 3. In Authentication, enable Email/Password sign-in and add
+   `shyam-sudhakar.vercel.app` and
    `shyam-kumar-sudhakar-publications-r.vercel.app` to the authorized domains.
 4. Deploy the Firestore security rules from the repository root:
 
