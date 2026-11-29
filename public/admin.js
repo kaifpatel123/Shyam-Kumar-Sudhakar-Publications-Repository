@@ -1,8 +1,7 @@
 import {
-  isSignInWithEmailLink,
   onAuthStateChanged,
-  sendSignInLinkToEmail,
-  signInWithEmailLink,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
   signOut,
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 import {
@@ -20,7 +19,7 @@ import {
 const statusMessage = document.querySelector("#status-message");
 const loginPanel = document.querySelector("#login-panel");
 const signInForm = document.querySelector("#sign-in-form");
-const completionForm = document.querySelector("#complete-sign-in-form");
+const resetPasscodeButton = document.querySelector("#reset-passcode-button");
 const dashboard = document.querySelector("#dashboard");
 const contentForm = document.querySelector("#content-form");
 const contentDocument = () => doc(db, "siteContent", "public");
@@ -277,30 +276,24 @@ signInForm.addEventListener("submit", async (event) => {
     .querySelector("#sign-in-email")
     .value.trim()
     .toLowerCase();
+  const password = document.querySelector("#sign-in-password").value;
   if (!adminEmailAddresses.includes(email)) {
     setStatus("Sign-in is restricted to authorized administrator emails.", "error");
     return;
   }
 
   try {
-    await sendSignInLinkToEmail(auth, email, {
-      url: `${window.location.origin}${window.location.pathname}`,
-      handleCodeInApp: true,
-    });
-    window.localStorage.setItem("emailForSignIn", email);
-    setStatus(
-      `A sign-in link has been sent to ${email}. Open it in this browser to continue.`,
-    );
+    await signInWithEmailAndPassword(auth, email, password);
+    document.querySelector("#sign-in-password").value = "";
   } catch (error) {
-    console.error("Could not send the Firebase sign-in link.", error);
-    setStatus(`Could not send the sign-in link: ${error.message}`, "error");
+    console.error("Could not sign in to Firebase.", error);
+    setStatus(`Could not sign in: ${error.message}`, "error");
   }
 });
 
-completionForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+resetPasscodeButton.addEventListener("click", async () => {
   const email = document
-    .querySelector("#complete-sign-in-email")
+    .querySelector("#sign-in-email")
     .value.trim()
     .toLowerCase();
   if (!adminEmailAddresses.includes(email)) {
@@ -309,12 +302,14 @@ completionForm.addEventListener("submit", async (event) => {
   }
 
   try {
-    await signInWithEmailLink(auth, email, window.location.href);
-    window.localStorage.removeItem("emailForSignIn");
-    window.history.replaceState({}, document.title, window.location.pathname);
+    await sendPasswordResetEmail(auth, email);
+    setStatus(
+      `If an administrator account exists for ${email}, password reset instructions have been sent.`,
+      "success",
+    );
   } catch (error) {
-    console.error("Could not complete Firebase email-link sign-in.", error);
-    setStatus(`Could not complete sign-in: ${error.message}`, "error");
+    console.error("Could not send Firebase password reset instructions.", error);
+    setStatus(`Could not send password reset instructions: ${error.message}`, "error");
   }
 });
 
@@ -357,14 +352,8 @@ if (!isFirebaseConfigured) {
     "error",
   );
 } else {
-  if (isSignInWithEmailLink(auth, window.location.href)) {
-    const savedEmail = window.localStorage.getItem("emailForSignIn");
-    completionForm.hidden = false;
-    signInForm.hidden = Boolean(savedEmail);
-    if (savedEmail) {
-      document.querySelector("#complete-sign-in-email").value = savedEmail;
-      completionForm.requestSubmit();
-    }
+  if (window.location.search) {
+    window.history.replaceState({}, document.title, window.location.pathname);
   }
 
   onAuthStateChanged(auth, async (user) => {

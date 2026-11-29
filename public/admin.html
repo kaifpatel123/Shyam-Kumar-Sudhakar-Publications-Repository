@@ -29,7 +29,10 @@
 
       <section id="login-panel" class="admin-panel">
         <h2>Sign in</h2>
-        <p>This editor is restricted to the verified administrator accounts.</p>
+        <p>
+          This editor is restricted to the verified administrator accounts.
+          Each administrator uses their own passcode.
+        </p>
         <form id="sign-in-form">
           <label for="sign-in-email">Email address</label>
           <input
@@ -37,24 +40,24 @@
             name="email"
             type="email"
             autocomplete="email"
-            value="shyamkumar.sudhakar@krea.edu.in"
             required
           />
-          <button type="submit">Email me a sign-in link</button>
-        </form>
-        <form id="complete-sign-in-form" hidden>
-          <label for="complete-sign-in-email"
-            >Enter the email address that received the link</label
-          >
+          <label for="sign-in-password">Passcode</label>
           <input
-            id="complete-sign-in-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            value="shyamkumar.sudhakar@krea.edu.in"
+            id="sign-in-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
             required
           />
-          <button type="submit">Complete sign in</button>
+          <button type="submit">Sign in</button>
+          <button
+            id="reset-passcode-button"
+            class="secondary-button"
+            type="button"
+          >
+            Forgot passcode?
+          </button>
         </form>
       </section>
 
