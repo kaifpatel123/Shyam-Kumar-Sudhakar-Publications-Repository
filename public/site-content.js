@@ -1,5 +1,6 @@
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import { db, isFirebaseConfigured } from "./firebase-client.js";
+import { defaultProfileLinks } from "./profile-links.js";
 
 function createElement(tag, className, value) {
   const element = document.createElement(tag);
@@ -26,10 +27,54 @@ function renderProfile(content) {
   if (!target || !content.profile) return;
 
   target.replaceChildren();
-  for (const paragraph of [content.profile.introduction, content.profile.researchStatement]) {
-    if (paragraph) {
-      target.append(createElement("p", "", paragraph));
+  const introduction = content.profile.introduction;
+  const profileLinks = Array.isArray(content.profile.links)
+    ? content.profile.links
+    : defaultProfileLinks;
+  const links = profileLinks
+    .map((item) => ({
+      label: item.label?.trim(),
+      url: safeWebUrl(item.url),
+    }))
+    .filter((item) => item.label && item.url);
+
+  if (introduction) {
+    const paragraph = createElement("p");
+    let remaining = introduction;
+    while (remaining) {
+      const match = links
+        .map((link) => ({
+          ...link,
+          index: remaining.indexOf(link.label),
+        }))
+        .filter((link) => link.index >= 0)
+        .sort((first, second) =>
+          first.index - second.index || second.label.length - first.label.length,
+        )[0];
+
+      if (!match) {
+        paragraph.append(document.createTextNode(remaining));
+        break;
+      }
+
+      if (match.index > 0) {
+        paragraph.append(
+          document.createTextNode(remaining.slice(0, match.index)),
+        );
+      }
+      const anchor = createElement("a", "", match.label);
+      anchor.href = match.url;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+      paragraph.append(anchor);
+      remaining = remaining.slice(match.index + match.label.length);
     }
+    target.append(paragraph);
+  }
+
+  const researchStatement = content.profile.researchStatement;
+  if (researchStatement) {
+    target.append(createElement("p", "", researchStatement));
   }
 }
 

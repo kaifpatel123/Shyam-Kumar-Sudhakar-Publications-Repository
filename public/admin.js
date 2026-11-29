@@ -15,6 +15,7 @@ import {
   db,
   isFirebaseConfigured,
 } from "./firebase-client.js";
+import { defaultProfileLinks } from "./profile-links.js";
 
 const statusMessage = document.querySelector("#status-message");
 const loginPanel = document.querySelector("#login-panel");
@@ -37,6 +38,13 @@ const definitions = {
     title: "Research profile link",
     fields: [
       { name: "label", label: "Link label" },
+      { name: "url", label: "URL", type: "url" },
+    ],
+  },
+  "profile-links-list": {
+    title: "Profile link",
+    fields: [
+      { name: "label", label: "Phrase to link" },
       { name: "url", label: "URL", type: "url" },
     ],
   },
@@ -147,6 +155,13 @@ function renderContent(content) {
     content.profile?.researchStatement || "";
   document.querySelector("#featured-publication-url").value =
     content.recentPublication?.url || "";
+  renderList(
+    "profile-links-list",
+    Array.isArray(content.profile?.links)
+      ? content.profile.links
+      : defaultProfileLinks,
+    definitions["profile-links-list"],
+  );
 
   renderList(
     "research-experience-list",
@@ -235,6 +250,7 @@ function readContent() {
       researchStatement: document
         .querySelector("#profile-research-statement")
         .value.trim(),
+      links: readList("profile-links-list"),
     },
     researchExperience: readList("research-experience-list"),
     researchLinks,

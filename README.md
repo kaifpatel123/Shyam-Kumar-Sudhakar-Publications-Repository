@@ -30,7 +30,8 @@ The dashboard stays unavailable until these one-time Firebase steps are complete
 6. Push the website changes to GitHub and wait for Vercel to deploy them.
    Administrators can select **Admin** on the home page or open `/admin.html`,
    then sign in with their own email and passcode. Password reset instructions
-   can be requested from the same sign-in form.
+   can be requested from the same sign-in form. In the Profile tab, use
+   **Clickable links in introduction** to pair exact phrases with their URLs.
 
 The initial values in `public/content.json` are loaded into the dashboard when
 no Firestore content document exists. The first save publishes them to the
