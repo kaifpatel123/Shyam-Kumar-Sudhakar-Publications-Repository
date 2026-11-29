@@ -287,7 +287,12 @@ signInForm.addEventListener("submit", async (event) => {
     document.querySelector("#sign-in-password").value = "";
   } catch (error) {
     console.error("Could not sign in to Firebase.", error);
-    setStatus(`Could not sign in: ${error.message}`, "error");
+    setStatus(
+      error.code === "auth/too-many-requests"
+        ? "Too many sign-in attempts. Wait for the temporary block to clear before trying again, or use Forgot passcode to reset it."
+        : `Could not sign in: ${error.message}`,
+      "error",
+    );
   }
 });
 
@@ -309,7 +314,12 @@ resetPasscodeButton.addEventListener("click", async () => {
     );
   } catch (error) {
     console.error("Could not send Firebase password reset instructions.", error);
-    setStatus(`Could not send password reset instructions: ${error.message}`, "error");
+    setStatus(
+      error.code === "auth/too-many-requests"
+        ? "Too many requests. Wait before requesting another reset email."
+        : `Could not send password reset instructions: ${error.message}`,
+      "error",
+    );
   }
 });
 
